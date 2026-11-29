@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sunday Cider Locator</title>
-  <link rel="stylesheet" href="https://unpkg.com" />
-  <script src="https://unpkg.com"></script>
-  <script src="https://unpkg.com"></script>
+  <link rel="stylesheet" href="https://jsdelivr.net" />
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     html, body, #store-map {
       height: 100%;
@@ -147,7 +147,7 @@
 
   <script>
     const sheetCsvUrl = "https://google.com";
-    const map = L.map("store-map").setView([49.35, -123.35], 9);
+    const map = L.map("store-map").setView(L.latLng(49.35, -123.35), 9);
 
     L.tileLayer("https://{s}://{z}/{x}/{y}{r}.png", {
       attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
@@ -163,9 +163,9 @@
                  <path fill="${bodyColor}" stroke="#ffffff" stroke-width="1.5" d="M16 11 C13 9, 6 9, 5 17 C4 25, 10 33, 14 33 C15.2 33, 15.6 32.3, 16 32.3 C16.4 32.3, 16.8 33, 18 33 C22 33, 28 25, 27 17 C26 9, 19 9, 16 11 Z"/>
                  <path d="M9.5 14.5 C8.5 16.5, 8.5 19.5, 9.5 21.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
                </svg>`,
-        iconSize: [32, 36],
-        iconAnchor: [16, 35],
-        popupAnchor: [0, -30]
+        iconSize: L.point(32, 36),
+        iconAnchor: L.point(16, 35),
+        popupAnchor: L.point(0, -30)
       });
     }
 
@@ -180,7 +180,7 @@
     function updateVisibleMarkers(shouldFitBounds = false) {
       const searchTerm = document.getElementById("search-input").value.trim().toLowerCase();
       markersLayer.clearLayers();
-      const visibleBounds = [];
+      const visibleLatLngs = [];
 
       allStoreItems.forEach(item => {
         const matchesType =
@@ -190,12 +190,13 @@
 
         if (matchesType && matchesSearch) {
           item.marker.addTo(markersLayer);
-          visibleBounds.push([item.lat, item.lng]);
+          visibleLatLngs.push(L.latLng(item.lat, item.lng));
         }
       });
 
-      if (shouldFitBounds && visibleBounds.length > 0) {
-        map.fitBounds(visibleBounds, { padding: [40, 40], maxZoom: 13 });
+      if (shouldFitBounds && visibleLatLngs.length > 0) {
+        const bounds = L.latLngBounds(visibleLatLngs);
+        map.fitBounds(bounds, { padding: L.point(40, 40), maxZoom: 13 });
       }
     }
 
@@ -226,7 +227,7 @@
               badgeColor = "#16a34a";
             }
 
-            const marker = L.marker([lat, lng], { icon: icon });
+            const marker = L.marker(L.latLng(lat, lng), { icon: icon });
 
             let popupHtml = `<div style="line-height: 1.45; min-width: 160px;">`;
             if (rawType) {
