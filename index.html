@@ -150,10 +150,9 @@
     const sheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8Jnvm980JAWDC_Ni5LdmRkNTUIaVNZh0bBt32c5pEkoB7CZzQMTO3CtO-aIKtI2khvKAGCcaet-79/pub?gid=0&single=true&output=csv";
     const map = L.map("store-map").setView(L.latLng(49.35, -123.35), 9);
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      maxZoom: 19
-    }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19}).addTo(map);
 
     function createAppleIcon(bodyColor, leafColor) {
       return L.divIcon({
@@ -170,8 +169,8 @@
       });
     }
 
-    const redAppleIcon = createAppleIcon("#dc2626", "#16a34a");   // Liquor Stores
-    const greenAppleIcon = createAppleIcon("#16a34a", "#14532d"); // Bars & Restaurants
+    const redAppleIcon = createAppleIcon("#dc2626", "#16a34a");   //  Bars & Restaurants
+    const greenAppleIcon = createAppleIcon("#16a34a", "#14532d"); // Liquor Stores
     const defaultIcon = createAppleIcon("#4b5563", "#16a34a");    // Fallback
 
     const markersLayer = L.layerGroup().addTo(map);
@@ -219,11 +218,11 @@
             let badgeColor = "#4b5563";
 
             if (typeLower.includes("liquor")) {
-              icon = redAppleIcon;
+              icon = greenAppleIcon;
               category = "liquor";
               badgeColor = "#dc2626";
             } else if (typeLower.includes("bar") || typeLower.includes("restaurant")) {
-              icon = greenAppleIcon;
+              icon = redAppleIcon;
               category = "bar";
               badgeColor = "#16a34a";
             }
