@@ -152,7 +152,7 @@
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19}).addTo(map);
+      maxZoom: 19, className: "osm-muted"}).addTo(map);
 
     function createAppleIcon(bodyColor, leafColor) {
       return L.divIcon({
@@ -220,11 +220,11 @@
             if (typeLower.includes("liquor")) {
               icon = greenAppleIcon;
               category = "liquor";
-              badgeColor = "#dc2626";
+              badgeColor = "#16a34a";
             } else if (typeLower.includes("bar") || typeLower.includes("restaurant")) {
               icon = redAppleIcon;
               category = "bar";
-              badgeColor = "#16a34a";
+              badgeColor = "#dc2626";
             }
 
             const marker = L.marker(L.latLng(lat, lng), { icon: icon });
